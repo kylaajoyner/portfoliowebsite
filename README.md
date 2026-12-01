@@ -2,7 +2,7 @@
 
 Plain HTML, CSS and JavaScript. No build step.
 
-- `index.html` is the Work page (home), plus `about.html` and `rodeo.html`
+- `index.html` is the Work page (home), plus `about.html` and `wild-west.html`
 - `css/style.css` holds the shared styles
 - `js/main.js` is where animations will go
 - `assets/` holds fonts and images
