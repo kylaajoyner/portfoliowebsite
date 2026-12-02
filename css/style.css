@@ -3022,7 +3022,16 @@ a {
 .logo-parts--side .logo-parts__item img { grid-row: 1 / span 2; }
 .logo-parts--side .logo-parts__title { margin: 0; align-self: end; }
 .os-hero + .os-showcase { margin-top: calc(96 * var(--u)); }
-.os-showcase + .project-nav { margin-top: calc(96 * var(--u)); }
+.os-showcase + .project-nav,
+.os-billboard + .project-nav { margin-top: calc(96 * var(--u)); }
+/* Scent Mogged billboard: full width under the poster row */
+.os-billboard { margin: calc(96 * var(--u)) 0 0; }
+.os-billboard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
 /* the poster and the three parts get equal halves, centred on each other */
 .os-showcase__poster { display: flex; justify-content: center; }
 .os-showcase__poster img {
@@ -3037,7 +3046,9 @@ a {
   .logo-parts--side { margin: 40px auto 0; }
   .logo-parts--side .logo-parts__item { grid-template-columns: 90px 1fr; }
   .os-hero + .os-showcase { margin-top: 64px; }
-  .os-showcase + .project-nav { margin-top: 56px; }
+  .os-showcase + .project-nav,
+  .os-billboard + .project-nav { margin-top: 56px; }
+  .os-billboard { margin-top: 56px; padding: 0 16px; }
   .os-showcase__poster { padding: 0 16px; }
   .os-showcase__poster img { max-width: 420px; }
 }
@@ -3142,4 +3153,11 @@ a {
 .ig-post__caption { margin: 0; padding: 0 0.8em 0.9em; }
 @media (max-width: 900px) {
   .ig-post { font-size: 15px; }
+}
+/* Old Spice: the Scent Mogged poster sits inside an oldspice Instagram post frame */
+.os-showcase__poster .ig-post { flex: none; width: 100%; max-width: calc(420 * var(--u)); }
+.os-showcase__poster .ig-post img { max-width: none; }
+.ig-post--oldspice .ig-post__avatar { background-image: url("../assets/images/old-spice/oldspice-avatar.png"); }
+@media (max-width: 900px) {
+  .os-showcase__poster .ig-post { max-width: 420px; }
 }
