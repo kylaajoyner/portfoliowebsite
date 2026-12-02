@@ -2351,11 +2351,11 @@ a {
 /* Footer on every page: contact links over the copyright line */
 .site-footer__links {
   display: flex;
-  justify-content: flex-end; /* right side of the page, lined up with the header's right edge */
+  justify-content: flex-start; /* left side of the page, lined up with the name banner's left edge */
   gap: calc(48 * var(--u));
   padding-top: calc(32 * var(--u));
-  padding-right: calc(44 * var(--u));
-  padding-left: calc(44 * var(--u));
+  padding-right: calc(20 * var(--u));
+  padding-left: calc(20 * var(--u));
 }
 
 .site-footer__links a {
@@ -3116,7 +3116,7 @@ a {
 
 /* small phones: four footer page links fit on one line (wrap as a last resort) */
 @media (max-width: 400px) {
-  .site-footer__links--pages { gap: 20px; flex-wrap: wrap; justify-content: flex-end; padding-left: 16px; padding-right: 16px; }
+  .site-footer__links--pages { gap: 20px; flex-wrap: wrap; justify-content: flex-start; padding-left: 16px; padding-right: 16px; }
 }
 
 /* UNC WBB: game graphics shown inside an Instagram post frame (dark mode, like the uncwbb feed) */
