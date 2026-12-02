@@ -322,11 +322,6 @@ a {
     grid-column: 2;
   }
 
-  /* Back to All Work / More Work: centred on the whole page, under both columns */
-  .page--project:has(> .explainer, > .project-aside) > .project-nav {
-    grid-column: 1 / -1;
-  }
-
   .page--project > .explainer,
   .page--project > .project-aside {
     grid-column: 1;
@@ -611,9 +606,10 @@ a {
 
 /* Back to All Work and More Work sit side by side at the bottom of each project */
 .project-nav {
+  /* Back to All Work on the left edge, More Work on the right edge, lined up with the content above */
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  flex-wrap: nowrap;
   gap: calc(16 * var(--u)) calc(72 * var(--u));
   margin-top: calc(28 * var(--u));
 }
@@ -623,7 +619,7 @@ a {
 }
 
 @media (max-width: 900px) {
-  .project-nav { gap: 12px 32px; }
+  .project-nav { gap: 12px 32px; padding: 0 16px; }
   .project-nav .back-link { font-size: 18px; letter-spacing: 1.5px; }
 }
 
@@ -2993,6 +2989,12 @@ a {
   max-width: calc(860 * var(--u));
   margin-top: max(20px, calc(32 * var(--u)));
   margin-bottom: max(56px, calc(64 * var(--u)));
+}
+/* the nav under the narrower Lucky Lips photo row lines up with that row's edges */
+.project-gallery--photos + .project-nav {
+  max-width: calc(860 * var(--u));
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* TV name in Docktrin: room under "Kyla" so the K's swash doesn't run into "Joyner" */
