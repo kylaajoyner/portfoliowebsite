@@ -326,8 +326,10 @@ a {
   .page--project:has(> .explainer, > .project-aside) > .project-nav {
     grid-column: 1 / -1;
     max-width: none;
-    /* main.js sets --nav-right so More Work ends where the content on the right ends */
-    padding-right: var(--nav-right, 0px);
+    /* main.js lines the arrows up with the header: Back with the name banner's left edge, More Work with About's right edge */
+    width: auto;
+    margin-left: var(--nav-ml, 0px);
+    margin-right: var(--nav-mr, 0px);
   }
 
   .page--project > .explainer,

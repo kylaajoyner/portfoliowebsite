@@ -632,28 +632,28 @@
   window.addEventListener("pageshow", (e) => { if (e.persisted) page.classList.remove("is-leaving"); });
 })();
 
-// Project pages: More Work's arrow lines up with the right edge of the content above it
+// Project pages: Back to All Work lines up with the name banner's left edge and More Work with
+// the right edge of the last header link (About), so the row matches the header above
 (function () {
   const nav = document.querySelector(".page--project > .project-nav");
-  if (!nav) return;
-  const page = nav.parentElement;
+  const mark = document.querySelector(".wordmark");
+  const links = document.querySelectorAll(".site-header nav a, header nav a");
+  if (!nav || !mark || !links.length) return;
+  const last = links[links.length - 1];
   const wide = window.matchMedia("(min-width: 901px)");
   function align() {
-    if (!wide.matches) { nav.style.removeProperty("--nav-right"); return; }
-    let right = 0;
-    for (const el of page.children) {
-      if (el === nav || el.matches(".explainer, .project-aside")) continue;
-      const media = el.querySelectorAll("img, video, iframe, canvas, figure");
-      const boxes = media.length ? Array.from(media) : [el];
-      for (const m of boxes) { const r = m.getBoundingClientRect(); if (r.width) right = Math.max(right, r.right); }
-    }
-    if (!right) return;
-    nav.style.setProperty("--nav-right", "0px");
-    const gap = nav.getBoundingClientRect().right - right;
-    nav.style.setProperty("--nav-right", Math.max(0, gap) + "px");
+    nav.style.setProperty("--nav-ml", "0px");
+    nav.style.setProperty("--nav-mr", "0px");
+    if (!wide.matches) return;
+    const box = nav.getBoundingClientRect();
+    const left = mark.getBoundingClientRect().left;
+    const right = last.getBoundingClientRect().right;
+    nav.style.setProperty("--nav-ml", (left - box.left) + "px");
+    nav.style.setProperty("--nav-mr", (box.right - right) + "px");
   }
   align();
   window.addEventListener("load", align);
+  if (document.fonts) document.fonts.ready.then(align);
   let raf = 0;
   window.addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(align); });
 })();
