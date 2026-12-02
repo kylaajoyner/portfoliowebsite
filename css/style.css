@@ -322,6 +322,12 @@ a {
     grid-column: 2;
   }
 
+  /* Back to All Work / More Work: across the whole page, at the left and right page edges */
+  .page--project:has(> .explainer, > .project-aside) > .project-nav {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
   .page--project > .explainer,
   .page--project > .project-aside {
     grid-column: 1;
@@ -606,7 +612,7 @@ a {
 
 /* Back to All Work and More Work sit side by side at the bottom of each project */
 .project-nav {
-  /* Back to All Work on the left edge, More Work on the right edge, lined up with the content above */
+  /* Back to All Work on the left edge of the page, More Work on the right edge */
   display: flex;
   justify-content: space-between;
   flex-wrap: nowrap;
@@ -2989,12 +2995,6 @@ a {
   max-width: calc(860 * var(--u));
   margin-top: max(20px, calc(32 * var(--u)));
   margin-bottom: max(56px, calc(64 * var(--u)));
-}
-/* the nav under the narrower Lucky Lips photo row lines up with that row's edges */
-.project-gallery--photos + .project-nav {
-  max-width: calc(860 * var(--u));
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* TV name in Docktrin: room under "Kyla" so the K's swash doesn't run into "Joyner" */
