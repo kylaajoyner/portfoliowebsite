@@ -632,32 +632,6 @@
   window.addEventListener("pageshow", (e) => { if (e.persisted) page.classList.remove("is-leaving"); });
 })();
 
-// Project pages: Back to All Work lines up with the name banner's left edge and More Work with
-// the right edge of the last header link (About), so the row matches the header above
-(function () {
-  const nav = document.querySelector(".page--project > .project-nav");
-  const mark = document.querySelector(".wordmark");
-  const links = document.querySelectorAll(".site-header nav a, header nav a");
-  if (!nav || !mark || !links.length) return;
-  const last = links[links.length - 1];
-  const wide = window.matchMedia("(min-width: 901px)");
-  function align() {
-    nav.style.setProperty("--nav-ml", "0px");
-    nav.style.setProperty("--nav-mr", "0px");
-    if (!wide.matches) return;
-    const box = nav.getBoundingClientRect();
-    const left = mark.getBoundingClientRect().left;
-    const right = last.getBoundingClientRect().right;
-    nav.style.setProperty("--nav-ml", (left - box.left) + "px");
-    nav.style.setProperty("--nav-mr", (box.right - right) + "px");
-  }
-  align();
-  window.addEventListener("load", align);
-  if (document.fonts) document.fonts.ready.then(align);
-  let raf = 0;
-  window.addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(align); });
-})();
-
 // Copyright year stays current
 (function () {
   const year = document.querySelector("[data-year]");
