@@ -591,6 +591,24 @@ a {
   letter-spacing: calc(2.5 * var(--u));
 }
 
+/* drawn arrows sit flush with the link's edges (font arrows have uneven side gaps) */
+.project-nav .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.nav-arrow {
+  flex: none;
+  width: 0.95em;
+  height: 0.6em;
+  margin-top: -0.08em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
 .back-link::after {
   content: "";
   position: absolute;
@@ -623,7 +641,7 @@ a {
 }
 
 @media (max-width: 900px) {
-  .project-nav { gap: 12px 32px; }
+  .project-nav { gap: 12px 32px; padding: 0 16px; }
   .project-nav .back-link { font-size: 18px; letter-spacing: 1.5px; }
 }
 
