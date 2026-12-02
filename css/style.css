@@ -326,6 +326,8 @@ a {
   .page--project:has(> .explainer, > .project-aside) > .project-nav {
     grid-column: 1 / -1;
     max-width: none;
+    /* main.js sets --nav-right so More Work ends where the content on the right ends */
+    padding-right: var(--nav-right, 0px);
   }
 
   .page--project > .explainer,
@@ -590,6 +592,24 @@ a {
   font-family: var(--font-nav);
   font-size: calc(26 * var(--u));
   letter-spacing: calc(2.5 * var(--u));
+}
+
+/* drawn arrows sit flush with the link's edges (font arrows have uneven side gaps) */
+.project-nav .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.nav-arrow {
+  flex: none;
+  width: 0.95em;
+  height: 0.6em;
+  margin-top: -0.08em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
 }
 
 .back-link::after {

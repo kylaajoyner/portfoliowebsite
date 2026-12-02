@@ -632,6 +632,32 @@
   window.addEventListener("pageshow", (e) => { if (e.persisted) page.classList.remove("is-leaving"); });
 })();
 
+// Project pages: More Work's arrow lines up with the right edge of the content above it
+(function () {
+  const nav = document.querySelector(".page--project > .project-nav");
+  if (!nav) return;
+  const page = nav.parentElement;
+  const wide = window.matchMedia("(min-width: 901px)");
+  function align() {
+    if (!wide.matches) { nav.style.removeProperty("--nav-right"); return; }
+    let right = 0;
+    for (const el of page.children) {
+      if (el === nav || el.matches(".explainer, .project-aside")) continue;
+      const media = el.querySelectorAll("img, video, iframe, canvas, figure");
+      const boxes = media.length ? Array.from(media) : [el];
+      for (const m of boxes) { const r = m.getBoundingClientRect(); if (r.width) right = Math.max(right, r.right); }
+    }
+    if (!right) return;
+    nav.style.setProperty("--nav-right", "0px");
+    const gap = nav.getBoundingClientRect().right - right;
+    nav.style.setProperty("--nav-right", Math.max(0, gap) + "px");
+  }
+  align();
+  window.addEventListener("load", align);
+  let raf = 0;
+  window.addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(align); });
+})();
+
 // Copyright year stays current
 (function () {
   const year = document.querySelector("[data-year]");
