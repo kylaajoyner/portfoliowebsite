@@ -3154,3 +3154,14 @@ a {
 @media (max-width: 900px) {
   .ig-post { font-size: 15px; }
 }
+/* Old Spice: the GTA glow-up post, one Instagram frame centred under the billboard */
+.os-social { display: flex; justify-content: center; margin-top: calc(96 * var(--u)); }
+.os-social .ig-post { flex: none; width: 100%; max-width: calc(460 * var(--u)); }
+.os-social .ig-post img { height: auto; }
+.ig-post--oldspice .ig-post__avatar { background-image: url("../assets/images/old-spice/oldspice-avatar.png"); }
+.os-social + .project-nav { margin-top: calc(96 * var(--u)); }
+@media (max-width: 900px) {
+  .os-social { margin-top: 56px; padding: 0 16px; }
+  .os-social .ig-post { max-width: 420px; }
+  .os-social + .project-nav { margin-top: 56px; }
+}
