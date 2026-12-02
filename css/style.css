@@ -3154,7 +3154,7 @@ a {
 @media (max-width: 900px) {
   .ig-post { font-size: 15px; }
 }
-/* Old Spice: the GTA glow-up post, one Instagram frame centred under the billboard */
+/* Old Spice: the Scent Mogged poster as an Instagram post, one frame centred under the billboard */
 .os-social { display: flex; justify-content: center; margin-top: calc(96 * var(--u)); }
 .os-social .ig-post { flex: none; width: 100%; max-width: calc(460 * var(--u)); }
 .os-social .ig-post img { height: auto; }
