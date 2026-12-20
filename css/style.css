@@ -322,9 +322,10 @@ a {
     grid-column: 2;
   }
 
-  /* Back to All Work / More Work: centred on the whole page, under both columns */
+  /* Back to All Work / More Work: centred under the work column, so they line up with the work (Kyla) */
   .page--project:has(> .explainer, > .project-aside) > .project-nav {
-    grid-column: 1 / -1;
+    grid-column: 2;
+    margin-top: calc(56 * var(--u));
   }
 
   .page--project > .explainer,
@@ -3245,8 +3246,4 @@ a {
 .project-gallery--dove img:first-child { grid-column: 1 / -1; }
 @media (max-width: 700px) {
   .project-gallery--dove { grid-template-columns: 1fr; }
-}
-/* Dove: Back to All Work / More Work centred under the work column (Kyla) */
-@media (min-width: 901px) {
-  .page--project.page--dove > .project-nav { grid-column: 2; margin-top: calc(56 * var(--u)); }
 }
