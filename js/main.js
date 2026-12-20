@@ -919,3 +919,15 @@ const workReturn = (function () {
     start();
   }
 })();
+
+// Video page: each film shows Kyla's own thumbnail; a click swaps in the Vimeo player and plays it
+document.querySelectorAll(".video-poster").forEach((poster) => {
+  poster.addEventListener("click", () => {
+    const frame = document.createElement("iframe");
+    frame.src = poster.dataset.vimeo;
+    frame.title = poster.dataset.title || "";
+    frame.allow = "autoplay; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    poster.replaceWith(frame);
+  });
+});
