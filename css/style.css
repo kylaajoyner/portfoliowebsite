@@ -3246,3 +3246,7 @@ a {
 @media (max-width: 700px) {
   .project-gallery--dove { grid-template-columns: 1fr; }
 }
+/* Dove: Back to All Work / More Work centred under the work column (Kyla) */
+@media (min-width: 901px) {
+  .page--project.page--dove > .project-nav { grid-column: 2; margin-top: calc(56 * var(--u)); }
+}
