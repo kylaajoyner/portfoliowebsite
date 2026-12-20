@@ -864,10 +864,10 @@ const workReturn = (function () {
     p.y = h * (0.75 + Math.random() * 0.45);
     p.r = h * (0.18 + Math.random() * 0.2);
     p.grow = h * (0.05 + Math.random() * 0.06);
-    p.vy = h * (0.035 + Math.random() * 0.04);
-    p.sway = w * (0.02 + Math.random() * 0.04);
+    p.vy = h * (0.08 + Math.random() * 0.07);
+    p.sway = w * (0.04 + Math.random() * 0.05);
     p.phase = Math.random() * Math.PI * 2;
-    p.life = 7 + Math.random() * 5;
+    p.life = 5 + Math.random() * 3;
     p.age = age || 0;
     return p;
   }
@@ -875,7 +875,7 @@ const workReturn = (function () {
   const puffs = [];
   function fill() {
     puffs.length = 0;
-    for (let i = 0; i < 14; i++) puffs.push(spawn({}, Math.random() * 10));
+    for (let i = 0; i < 16; i++) puffs.push(spawn({}, Math.random() * 6));
   }
 
   function draw(dt) {
@@ -884,9 +884,9 @@ const workReturn = (function () {
       p.age += dt;
       if (p.age > p.life) spawn(p, 0);
       const t = p.age / p.life;
-      const a = Math.sin(Math.PI * t) * 0.4; // fade in, then out
+      const a = Math.sin(Math.PI * t) * 0.45; // fade in, then out
       const y = p.y - p.vy * p.age;
-      const x = p.x + Math.sin(p.phase + p.age * 0.5) * p.sway;
+      const x = p.x + Math.sin(p.phase + p.age * 0.9) * p.sway;
       const r = p.r + p.grow * p.age;
       ctx.globalAlpha = a;
       ctx.drawImage(puff, x - r, y - r, r * 2, r * 2);
