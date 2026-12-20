@@ -3240,7 +3240,8 @@ a {
 }
 /* OOH: the first placement big, the other four two by two */
 .project-gallery--dove { margin-top: calc(56 * var(--u)); }
-.project-gallery--dove-activation { margin-top: calc(28 * var(--u)); grid-template-columns: 1fr; }
+.project-gallery--dove:first-of-type { margin-top: calc(28 * var(--u)); }
+.project-gallery--dove-activation { grid-template-columns: 1fr; }
 .project-gallery--dove img:first-child { grid-column: 1 / -1; }
 @media (max-width: 700px) {
   .project-gallery--dove { grid-template-columns: 1fr; }
