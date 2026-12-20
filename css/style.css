@@ -2830,6 +2830,27 @@ a {
 
 /* a card whose cover hasn't arrived yet: an empty paper box with a thin rule */
 
+/* Dove Men+Care cover: the logo on a dark shower-steam background, with steam drifting over it (js) */
+.bento-card__media--steam {
+  background: radial-gradient(120% 90% at 50% 60%, #2a2f3b 0%, #151922 55%, #0b0d12 100%);
+}
+.bento-card__media.bento-card__media--steam img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  height: 66%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+.bento-card__media--steam canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* covers shown whole, at their own shape (same width as the other covers) */
 .bento-card__media.bento-card__media--full { aspect-ratio: 2000 / 1333; }
 
