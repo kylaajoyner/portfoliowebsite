@@ -33,7 +33,7 @@
 
   function show(i) {
     current = (i + images.length) % images.length;
-    view.src = images[current].src;
+    view.src = (images[current].dataset && images[current].dataset.full) || images[current].src;
     view.alt = images[current].alt;
     count.textContent = `${current + 1} / ${images.length}`;
   }

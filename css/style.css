@@ -2151,9 +2151,9 @@ a {
 }
 
 .rodeo-gallery {
-  max-width: calc(1260 * var(--u));
-  margin: calc(90 * var(--u)) auto 0;
-  padding: 0 16px;
+  /* runs the full width of the page, with a small margin at the edges like the Work grid */
+  margin: calc(90 * var(--u)) 0 0;
+  padding: 0 calc(24 * var(--u));
 }
 
 /* masonry-style columns so posters and landscape pieces keep their shapes */
