@@ -322,9 +322,10 @@ a {
     grid-column: 2;
   }
 
-  /* Back to All Work / More Work: centred on the whole page, under both columns */
+  /* Back to All Work / More Work: centred under the work column, so they line up with the work (Kyla) */
   .page--project:has(> .explainer, > .project-aside) > .project-nav {
-    grid-column: 1 / -1;
+    grid-column: 2;
+    margin-top: calc(56 * var(--u));
   }
 
   .page--project > .explainer,
@@ -2830,6 +2831,27 @@ a {
 
 /* a card whose cover hasn't arrived yet: an empty paper box with a thin rule */
 
+/* Dove Men+Care cover: the logo on a dark shower-steam background, with steam drifting over it (js) */
+.bento-card__media--steam {
+  background: radial-gradient(120% 90% at 50% 60%, #2a2f3b 0%, #151922 55%, #0b0d12 100%);
+}
+.bento-card__media.bento-card__media--steam img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  height: 66%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+.bento-card__media--steam canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* covers shown whole, at their own shape (same width as the other covers) */
 .bento-card__media.bento-card__media--full { aspect-ratio: 2000 / 1333; }
 
@@ -3178,4 +3200,50 @@ a {
 .ig-post--oldspice .ig-post__avatar { background-image: url("../assets/images/old-spice/oldspice-avatar.png"); }
 @media (max-width: 900px) {
   .os-showcase__poster .ig-post { max-width: 420px; }
+}
+
+/* ---------- Dove Men+Care page ---------- */
+/* the social video plays inside Kyla's phone frame: the player fills the phone's screen
+   and the frame (transparent screen) sits on top of it */
+.dove-social {
+  display: flex;
+  justify-content: center;
+  margin: calc(56 * var(--u)) auto 0;
+  padding: 0 16px;
+}
+.phone {
+  position: relative;
+  width: min(calc(340 * var(--u)), 78vw);
+  aspect-ratio: 1773 / 3579;
+}
+.phone__screen {
+  position: absolute;
+  left: 4.79%;
+  top: 1.565%;
+  width: 90.75%;
+  height: 96.42%;
+  border-radius: 13% / 6.2%;
+  overflow: hidden;
+  background: #000;
+}
+.phone__screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills the screen edge to edge like a real phone */
+  display: block;
+}
+.phone__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* clicks go through to the player */
+}
+/* OOH: the first placement big, the other four two by two */
+.project-gallery--dove { margin-top: calc(56 * var(--u)); }
+.project-gallery--dove:first-of-type { margin-top: calc(28 * var(--u)); }
+.project-gallery--dove-activation { grid-template-columns: 1fr; }
+.project-gallery--dove img:first-child { grid-column: 1 / -1; }
+@media (max-width: 700px) {
+  .project-gallery--dove { grid-template-columns: 1fr; }
 }

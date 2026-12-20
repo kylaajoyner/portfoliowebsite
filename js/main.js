@@ -827,3 +827,95 @@ const workReturn = (function () {
     fade();
   }
 })();
+
+// Dove Men+Care card: soft steam rises and drifts over the logo, like a hot shower.
+// Runs only while the card is on screen; holds still for reduced motion.
+(function () {
+  const box = document.querySelector("[data-steam]");
+  if (!box) return;
+  const canvas = box.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // one soft puff, drawn once and stamped many times
+  const puff = document.createElement("canvas");
+  puff.width = puff.height = 128;
+  const pc = puff.getContext("2d");
+  const g = pc.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, "rgba(230,234,242,0.55)");
+  g.addColorStop(0.45, "rgba(220,226,236,0.22)");
+  g.addColorStop(1, "rgba(210,216,228,0)");
+  pc.fillStyle = g;
+  pc.fillRect(0, 0, 128, 128);
+
+  let w = 0, h = 0;
+  function size() {
+    const r = box.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // a puff starts low, rises slowly, swells, sways and fades out
+  function spawn(p, age) {
+    p.x = Math.random() * w;
+    p.y = h * (0.75 + Math.random() * 0.45);
+    p.r = h * (0.18 + Math.random() * 0.2);
+    p.grow = h * (0.05 + Math.random() * 0.06);
+    p.vy = h * (0.08 + Math.random() * 0.07);
+    p.sway = w * (0.04 + Math.random() * 0.05);
+    p.phase = Math.random() * Math.PI * 2;
+    p.life = 5 + Math.random() * 3;
+    p.age = age || 0;
+    return p;
+  }
+
+  const puffs = [];
+  function fill() {
+    puffs.length = 0;
+    for (let i = 0; i < 16; i++) puffs.push(spawn({}, Math.random() * 6));
+  }
+
+  function draw(dt) {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of puffs) {
+      p.age += dt;
+      if (p.age > p.life) spawn(p, 0);
+      const t = p.age / p.life;
+      const a = Math.sin(Math.PI * t) * 0.45; // fade in, then out
+      const y = p.y - p.vy * p.age;
+      const x = p.x + Math.sin(p.phase + p.age * 0.9) * p.sway;
+      const r = p.r + p.grow * p.age;
+      ctx.globalAlpha = a;
+      ctx.drawImage(puff, x - r, y - r, r * 2, r * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  size();
+  fill();
+  window.addEventListener("resize", function () { size(); fill(); draw(0); });
+
+  if (still) { draw(0); return; }
+
+  let running = false, last = 0;
+  function loop(now) {
+    if (!running) return;
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    draw(dt);
+    requestAnimationFrame(loop);
+  }
+  function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
+  function stop() { running = false; }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.isIntersecting ? start() : stop(); });
+    }).observe(box);
+  } else {
+    start();
+  }
+})();
